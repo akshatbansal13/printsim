@@ -69,7 +69,7 @@ Compile
 - [Ankush Malik](https://www.github.com/Astic-x)
 - [Sidharth Pundir](https://www.github.com/SIDHARTH-PUNDIR)
 - [Akshat Bansal](https://www.github.com/akshatbansal13)
-- [Vishal Singh](https://www.github.com/Astic-x)
+- [Vishal Singh](https://www.github.com/vishalsingh21xyz)
 
 
 ## License
