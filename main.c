@@ -1,0 +1,32 @@
+#include "include/print_server.h"
+
+PrintJob* jobQueue = NULL;
+pthread_mutex_t queueMutex;
+Statistics stats = {0, 0, 0};
+int nextJobId = 1;
+
+int main() {
+    pthread_t producer_thread, consumer_thread;
+    printf("Print Server Simulator starting...\n");
+    if (pthread_mutex_init(&queueMutex, NULL) != 0) {
+        perror("Mutex init failed");
+        return 1;
+    }
+    create_backup_directory();
+    log_event("--- Print Server Started ---");
+    if (pthread_create(&producer_thread, NULL, cli_handler, NULL) != 0) {
+        perror("Failed to create producer thread");
+        return 1;
+    }
+    if (pthread_create(&consumer_thread, NULL, print_manager, NULL) != 0) {
+        perror("Failed to create consumer thread");
+        return 1;
+    }
+    printf("Threads created successfully. Type 'help' for commands.\n");
+    pthread_join(producer_thread, NULL);
+    pthread_join(consumer_thread, NULL);
+    pthread_mutex_destroy(&queueMutex);
+    log_event("--- Print Server Shutting Down ---");
+    printf("Print Server has shut down.\n");
+    return 0;
+}

@@ -1,0 +1,25 @@
+[2025-10-15 10:35:51] --- Print Server Started ---
+[2025-10-15 10:36:09] Job 1 submitted: hello.txt (Priority 51, Pages 2)
+[2025-10-15 10:36:09] Job 1 (PrintServerJobs/hello.txt) started printing.
+[2025-10-15 11:04:43] --- Print Server Started ---
+[2025-10-15 11:13:10] --- Print Server Started ---
+[2025-10-15 11:14:28] Job 1 submitted: hello.txt (Priority 51, Pages 1)
+[2025-10-15 11:14:29] Job 1 (PrintServerJobs/hello.txt) started printing.
+[2025-10-15 21:56:30] --- Print Server Started ---
+[2025-10-15 22:04:12] --- Print Server Started ---
+[2025-10-15 22:05:02] Job 1 submitted: hello.txt (Priority 51, Pages 2)
+[2025-10-15 22:05:02] Job 1 (PrintServerJobs/hello.txt) started printing.
+[2025-10-15 22:07:21] --- Print Server Started ---
+[2025-10-15 22:08:31] --- Print Server Started ---
+[2025-10-16 10:58:37] --- Print Server Started ---
+[2025-10-16 10:59:14] --- Print Server Started ---
+[2025-10-16 11:00:37] Job 1 submitted: hello.txt (Priority 51, Pages 1)
+[2025-10-16 11:00:37] Job 1 (PrintServerJobs/hello.txt) started printing.
+[2025-10-16 11:04:26] --- Print Server Started ---
+[2025-10-16 11:04:33] Job 1 submitted: hello.txt (Priority 51, Pages 1)
+[2025-10-16 11:04:34] Job 1 (PrintServerJobs/hello.txt) started printing.
+[2025-10-16 11:05:20] Job 2 submitted: short_job.txt (Priority 4, Pages 4)
+[2025-10-16 11:05:21] Job 1 preempted by Job 2.
+[2025-10-16 11:05:21] Job 2 (PrintServerJobs/short_job.txt) started printing.
+[2025-10-16 11:05:30] Job 2 finished printing.
+[2025-10-16 11:05:30] Job 1 (PrintServerJobs/hello.txt) started printing.
