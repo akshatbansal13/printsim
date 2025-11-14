@@ -18,14 +18,17 @@ PrintServer/
 ├── PrintServerJobs/ # Folder where backup of submitted jobs is stored
 ├── job_log.txt # Event log file
 └── .vscode/ # VS Code configurations (launch.json, tasks.json)
+
 ## Features
 
 - **Job Queue Management** — Add, schedule, and print jobs using priority/preemptive scheduling
 - **Multi-threaded Execution and Synchronization** — Simulated concurrent printing using `pthread` and synchronize queue acces using Mutex 
 - **Backup System** — Automatically backs up each print job file to `PrintServerJobs/`  
 - **Logging System** — Records job events, completion time, and errors in `job_log.txt` 
-- **CLI Interface** — User can submit new jobs, view queue, and monitor system status 
-- **Preemptive Scheduling** — Supports preemption based on number of pages 
+- **CLI Interface** — User can submit new jobs, view queue, cancel jobs, reassign priority to new jobs and monitor system status
+- **Priority Scheduling** — Supports Priority based queing of jobs without preemption 
+- **Preemptive Scheduling** — Supports preemption based on number of pages
+- **Starvation Resolutin** — A job can be preempted only limited number of times 
 
 
 
@@ -35,7 +38,7 @@ PrintServer/
 Clone the project
 
 ```bash
-  git clone https://link-to-project
+  git clone https://github.com/Astic-x/PrintSim
 ```
 
 Go to the project directory

@@ -12,6 +12,7 @@
 #define MAX_FILENAME_LEN 100
 #define LOG_FILE "job_log.txt"
 #define BACKUP_DIR "PrintServerJobs"
+#define GS_EXE_PATH "D:/gs10.06.0/bin/gswin64c.exe" 
 
 // Data Structures
 typedef struct PrintJob {
@@ -21,6 +22,7 @@ typedef struct PrintJob {
     int pagesPrinted;
     char filename[MAX_FILENAME_LEN];
     int totalChunks;
+    int preemptionAttempts;
     struct PrintJob* next;
 } PrintJob;
 
@@ -32,6 +34,9 @@ typedef struct Statistics {
 
 extern PrintJob* jobQueue;
 extern pthread_mutex_t queueMutex;
+extern PrintJob* currentlyPrintingJob; // To hold the job actively being printed
+extern pthread_mutex_t currentlyPrintingJobMutex; // Protect access to currentlyPrintingJob
+extern int cancelPrintingFlag;// Flag to signal cancellation of the currently printing job
 extern Statistics stats;
 extern int nextJobId;
 
@@ -39,6 +44,8 @@ extern int nextJobId;
 void* cli_handler(void* arg);
 void submit_job(const char* filename, int priority, int totalPages);
 void insert_job_into_queue(PrintJob* newJob);
+int cancel_job(int jobId);
+int reassign_job_priority(int jobId, int newPriority);
 void* print_manager(void* arg);
 void log_event(const char* message);
 void create_backup_directory();
